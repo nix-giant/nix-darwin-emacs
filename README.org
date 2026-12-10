@@ -36,7 +36,7 @@ $ ls ./result
 #+begin_src nix
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-<version>-darwin"; # replace <version>
+    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-<version>"; # replace <version>
 
     darwin = {
       url = "github:nix-darwin/nix-darwin";
