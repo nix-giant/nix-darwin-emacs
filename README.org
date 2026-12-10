@@ -93,7 +93,7 @@ For example, =emacsWithPackagesFromUsePackage= adds packages which are required 
 {
   environment.systemPackages = [
     (pkgs.emacsWithPackagesFromUsePackage {
-      package = pkgs.emacs-30;
+      package = pkgs.emacs-30; # or other emacs package
 
       # Emacs config
       #
