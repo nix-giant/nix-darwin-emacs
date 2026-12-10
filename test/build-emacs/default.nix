@@ -1,6 +1,6 @@
 { pkgs, ... }:
 pkgs.emacsWithPackagesFromUsePackage {
-  package = pkgs.emacs-30;
+  package = pkgs.emacs-31;
   config = ./config.el;
   configAsDefaultInitFile = true;
 }
