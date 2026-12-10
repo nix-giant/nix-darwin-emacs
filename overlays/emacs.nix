@@ -43,21 +43,26 @@ let
         drv.overrideAttrs (old: {
           patches =
             let
-              isApplicable =
-                patch:
-                if super.lib.versionOlder old.version "31" then
-                  true
-                else
-                  !(
-                    builtins.elem patch.name or "" [
-                      "fix-off-by-one-mistake-80851-CVE-2026-6861.patch"
-                      "01_all_treesit-0.26.patch?id=d0f47979806d9be5a190fdb4ffa1bde439b2d616"
-                      "02_all_ts-query-pred.patch?id=86190bf195b3e17108372d8ad89eb57037180dd2"
-                    ]
-                    || builtins.elem patch [
-                      "/nix/store/jm6hjlhhy87gwyx6dk659qq7krpc3liw-inhibit-lexical-cookie-warning-67916.patch"
-                    ]
-                  );
+              inherit (super.lib) versionOlder versionAtLeast optionals;
+              inapplicablePatches =
+                optionals (versionAtLeast old.version "31") [
+                  "fix-off-by-one-mistake-80851-CVE-2026-6861.patch"
+                  "nullify-read-symbol-shorthands-around-risky-intern-calls-80574.patch"
+                  "01_all_treesit-0.26.patch?id=d0f47979806d9be5a190fdb4ffa1bde439b2d616"
+                  "02_all_ts-query-pred.patch?id=86190bf195b3e17108372d8ad89eb57037180dd2"
+                  "CVE-2026-79992.patch"
+                  "/nix/store/jm6hjlhhy87gwyx6dk659qq7krpc3liw-inhibit-lexical-cookie-warning-67916.patch"
+                  "/nix/store/fll9x55c8ixljiynbpxnxrnqwncnbpm4-backport-tramp-get-connection-local-criteria-30.patch"
+                ]
+                ++ optionals (versionOlder "31.1" old.version) [
+                  "CVE-2024-53920.patch"
+                  "CVE-2026-108976.patch"
+                ]
+                ++ optionals (versionOlder "31.1.90" old.version) [
+                  "fix-arbitrary-code-execution-in-dot-dir-locals-dot-el-handling.patch"
+                  "fix-regression-after--fix-arbitrary-code-execution-in-dot-dir-locals-dot-el-handling.patch"
+                ];
+              isApplicable = patch: !(builtins.elem patch.name or patch inapplicablePatches);
             in
             builtins.filter isApplicable old.patches;
         })
