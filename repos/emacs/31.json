@@ -3,7 +3,7 @@
   "owner": "emacs-mirror",
   "repo": "emacs",
   "branch": "emacs-31",
-  "rev": "f9946e5285d99d82d1ebd28a20574e0a00328e0f",
-  "sha256": "0rrhblk2qk1zv8yhr4p9bphvaiafdacv8pxcaxxpgypvymv78xim",
-  "version": "20261220.0"
+  "rev": "cfe691b062a2cd555d158799e9f1c66607e182bb",
+  "sha256": "0n8va9kwx5ky3m5nr79jvdjcd7kprzwxwb2fqbflyykmqmbyc8gb",
+  "version": "20261221.0"
 }
